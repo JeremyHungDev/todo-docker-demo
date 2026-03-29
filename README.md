@@ -1,23 +1,23 @@
-# Todo Docker 演示
+# Todo Docker Demo
 
-一個最小化的 ASP.NET Core Web API，用於教授 Dockerfile 基礎知識。
+A minimal ASP.NET Core Web API for teaching Dockerfile basics.
 
-## 前置需求
+## Prerequisites
 
 - Docker
-- 一個執行中的 PostgreSQL 實例
-- Postman（用於測試）
+- A running PostgreSQL instance
+- Postman (for testing)
 
-## 構建映像
+## Build the image
 
 ```bash
 cd TodoApi
 docker build -t todoapi:local .
 ```
 
-## 執行容器
+## Run the container
 
-在執行時將資料庫憑證作為環境變數傳入 — 切勿在 Dockerfile 中硬編碼機密。
+Pass database credentials as environment variables at runtime — never hardcode secrets in the Dockerfile.
 
 ```bash
 docker run -p 5000:8080 \
@@ -25,33 +25,33 @@ docker run -p 5000:8080 \
   todoapi:local
 ```
 
-API 現在可在 `http://localhost:5000` 存取。
+The API is now available at `http://localhost:5000`.
 
-## API 端點
+## API Endpoints
 
-| 方法 | URL | 描述 |
+| Method | URL | Description |
 |--------|-----|-------------|
-| GET | `/api/todo` | 取得所有待辦事項 |
-| GET | `/api/todo/{id}` | 按 ID 取得待辦事項 |
-| POST | `/api/todo` | 建立待辦事項 |
-| PUT | `/api/todo/{id}` | 更新待辦事項 |
-| DELETE | `/api/todo/{id}` | 刪除待辦事項 |
+| GET | `/api/todo` | Get all todos |
+| GET | `/api/todo/{id}` | Get todo by ID |
+| POST | `/api/todo` | Create todo |
+| PUT | `/api/todo/{id}` | Update todo |
+| DELETE | `/api/todo/{id}` | Delete todo |
 
-## POST 請求示例
+## POST body example
 
 ```json
 {
-  "title": "買牛奶",
+  "title": "Buy milk",
   "isCompleted": false
 }
 ```
 
-## Docker 教學重點
+## Key Docker Teaching Points
 
-| 概念 | 位置 |
+| Concept | Where |
 |---------|-------|
-| 基礎映像選擇（sdk vs aspnet） | `FROM` 行 |
-| 透過先複製 .csproj 的層快取 | `COPY *.csproj` + `RUN dotnet restore` |
-| 多階段構建 | `AS build` + 第二個 `FROM` |
-| EXPOSE 是文件，不是連接埠映射 | `EXPOSE 8080` 註釋 |
-| 透過環境變數傳入機密，不用 Dockerfile | `docker run -e ...` |
+| Base image selection (sdk vs aspnet) | `FROM` lines |
+| Layer caching with .csproj copy first | `COPY *.csproj` + `RUN dotnet restore` |
+| Multi-stage build | `AS build` + second `FROM` |
+| EXPOSE is documentation, not port mapping | `EXPOSE 8080` comment |
+| Secrets via env vars, not Dockerfile | `docker run -e ...` |
