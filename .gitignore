@@ -1,0 +1,15 @@
+# Build output
+**/bin/
+**/obj/
+
+# User-specific secrets
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
