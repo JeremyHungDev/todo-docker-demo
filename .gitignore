@@ -13,3 +13,9 @@ Thumbs.db
 
 # VSCode
 .vscode/
+
+# Test results
+TestResults/
+
+# Visual Studio
+.vs/
